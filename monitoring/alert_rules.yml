@@ -1,0 +1,29 @@
+groups:
+  - name: credit_model
+    rules:
+      - alert: ModelF1Low
+        expr: avg_over_time(model_f1[1m]) < 0.5
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "F1 модели упал ниже 0.5"
+          description: "Средний F1 за минуту = {{ $value | printf \"%.3f\" }} (норма ≈ 0.58). Проверьте входные данные и дрифт признаков"
+
+      - alert: ModelRejectRateHigh
+        expr: avg_over_time(model_reject_rate[1m]) > 0.48
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Модель отказывает слишком часто"
+          description: "Средняя доля отказов за минуту = {{ $value | printf \"%.3f\" }} (норма ≈ 0.40). Возможен сдвиг классов или дрифт данных."
+
+      - alert: ModelExporterDown
+        expr: up{job="credit_model"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Экспортер метрик модели недоступен"
+          description: "Prometheus не может забрать метрики с {{ $labels.instance }}."

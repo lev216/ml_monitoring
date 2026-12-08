@@ -1,0 +1,10 @@
+pandas==2.3.3  # evidently 0.7 не работает с pandas 3
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+catboost==1.2.10
+joblib==1.6.0
+evidently==0.7.23
+fairlearn==0.15.0
+prometheus_client==0.26.0
+certifi==2026.11.20
